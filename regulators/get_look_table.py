@@ -33,8 +33,8 @@ theta = np.concatenate([[0], np.cumsum(segment_lengths)])
 # spline_y = CubicSpline(theta, y, bc_type='natural')
 
 
-spline_x = make_interp_spline(theta, x, k=1)
-spline_y = make_interp_spline(theta, y, k=1)
+spline_x = make_interp_spline(theta, x, k=5, bc_type="periodic")
+spline_y = make_interp_spline(theta, y, k=5, bc_type="periodic")
 
 theta_min = float(theta.min())
 theta_max = float(theta.max())
