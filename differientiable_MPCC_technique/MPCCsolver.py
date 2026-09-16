@@ -27,8 +27,8 @@ segment_lengths = onp.sqrt(dx**2 + dy**2)
 track_length = float(segment_lengths.sum())
 theta = onp.concatenate([onp.array([0.0]), onp.cumsum(segment_lengths)])
 
-spline_x = make_interp_spline(theta, x, k=1)
-spline_y = make_interp_spline(theta, y, k=1)
+spline_x = make_interp_spline(theta, x, k=5)
+spline_y = make_interp_spline(theta, y, k=5)
 
 theta_min = float(theta.min())
 theta_max = float(theta.max())
